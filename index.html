@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basic Web App</title>
+
+  <style>
+    /* ===== Global Reset ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #fff;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      width: 320px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 6px;
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #00c6ff;
+      border: none;
+      border-radius: 6px;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      background: #fff;
+    }
+
+    .output {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Welcome 👋</h1>
+    <input type="text" id="nameInput" placeholder="Enter your name" />
+    <button onclick="greetUser()">Submit</button>
+    <div class="output" id="outputText"></div>
+  </div>
+
+  <script>
+    function greetUser() {
+      const name = document.getElementById("nameInput").value.trim();
+      const output = document.getElementById("outputText");
+
+      if (name === "") {
+        output.innerHTML = "⚠ Please enter your name.";
+        output.style.color = "#ffcc00";
+      } else {
+        output.innerHTML = "Hello, <b>" + name + "</b>! 🎉";
+        output.style.color = "#00ffcc";
+      }
+    }
+  </script>
+</body>
+</html>
